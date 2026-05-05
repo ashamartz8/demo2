@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTower | Founder Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@300;400;500;700;800;900&family=Clash+Display:wght@300;400;500;600;700&family=Azeret+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #080B14;
+      --bg2:       #0D1120;
+      --bg3:       #111827;
+      --surface:   rgba(255,255,255,0.04);
+      --surface2:  rgba(255,255,255,0.07);
+      --border:    rgba(255,255,255,0.08);
+      --border2:   rgba(255,255,255,0.14);
+
+      --cyan:      #00E5FF;
+      --cyan-glow: rgba(0,229,255,0.2);
+      --cyan-dim:  rgba(0,229,255,0.08);
+      --violet:    #A855F7;
+      --violet-glow: rgba(168,85,247,0.2);
+      --violet-dim:  rgba(168,85,247,0.08);
+      --emerald:   #10B981;
+      --emerald-glow: rgba(16,185,129,0.2);
+      --emerald-dim:  rgba(16,185,129,0.08);
+      --rose:      #F43F5E;
+      --rose-glow: rgba(244,63,94,0.2);
+      --rose-dim:  rgba(244,63,94,0.08);
+      --amber:     #F59E0B;
+      --amber-dim: rgba(245,158,11,0.1);
+
+      --txt:   #F0F4FF;
+      --txt2:  #8892AA;
+      --txt3:  #4A5368;
+
+      --font:  'Space Grotesk', system-ui, sans-serif;
+      --mono:  'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      font-family: var(--font);
+      color: var(--txt);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── AURORA BG ─── */
+    .aurora {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); opacity: 0.18;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .ab1 { width: 700px; height: 500px; background: var(--cyan); top: -200px; left: -150px; animation-delay: 0s; }
+    .ab2 { width: 600px; height: 600px; background: var(--violet); top: 100px; right: -200px; animation-delay: -5s; }
+    .ab3 { width: 500px; height: 400px; background: var(--emerald); bottom: -100px; left: 30%; animation-delay: -10s; }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px,30px) scale(1.08); }
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(24px) saturate(1.5);
+      -webkit-backdrop-filter: blur(24px) saturate(1.5);
+      background: rgba(8,11,20,0.75);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #fff;
+      box-shadow: 0 0 20px rgba(0,229,255,0.35);
+    }
+    .nav-name {
+      font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px; gap: 2px;
+    }
+    .nt {
+      font-size: 12.5px; font-weight: 500; color: var(--txt2);
+      padding: 6px 14px; border-radius: 7px;
+      cursor: pointer; transition: all .15s;
+    }
+    .nt.active { background: var(--surface2); color: var(--txt); box-shadow: 0 1px 6px rgba(0,0,0,0.4); }
+    .nt:hover:not(.active) { color: var(--txt); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .score-badge {
+      background: var(--amber-dim);
+      border: 1px solid rgba(245,158,11,0.25);
+      color: var(--amber); font-family: var(--mono);
+      font-size: 11.5px; font-weight: 700;
+      padding: 5px 12px; border-radius: 8px;
+    }
+    .live-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16,185,129,0.2);
+      color: var(--emerald); font-size: 11px; font-weight: 600;
+      padding: 5px 11px; border-radius: 8px;
+    }
+    .lp { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); animation: blink 1.8s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .av {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #fff; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 14px rgba(0,229,255,0.3);
+    }
+
+    /* ─── PAGE ─── */
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1400px; margin: 0 auto;
+      padding: 36px 40px 72px;
+    }
+
+    /* ─── PAGE HEADING ─── */
+    .page-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 36px;
+    }
+    .ph-title {
+      font-size: 36px; font-weight: 700; letter-spacing: -0.8px;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #F0F4FF 0%, var(--cyan) 60%, var(--violet) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .ph-sub { font-size: 13px; color: var(--txt2); margin-top: 6px; font-family: var(--mono); }
+    .ph-right { text-align: right; }
+    .ph-date { font-family: var(--mono); font-size: 11px; color: var(--txt3); }
+
+    /* ─── GLASS CARD ─── */
+    .gc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .gc:hover { border-color: var(--border2); }
+
+    /* glow variants */
+    .gc-cyan  { box-shadow: inset 0 0 40px rgba(0,229,255,0.03); }
+    .gc-cyan:hover  { box-shadow: 0 0 0 1px rgba(0,229,255,0.15), 0 8px 32px rgba(0,229,255,0.08); }
+    .gc-violet { box-shadow: inset 0 0 40px rgba(168,85,247,0.03); }
+    .gc-violet:hover { box-shadow: 0 0 0 1px rgba(168,85,247,0.2), 0 8px 32px rgba(168,85,247,0.1); }
+    .gc-emerald { box-shadow: inset 0 0 40px rgba(16,185,129,0.03); }
+    .gc-emerald:hover { box-shadow: 0 0 0 1px rgba(16,185,129,0.2), 0 8px 32px rgba(16,185,129,0.1); }
+    .gc-rose { box-shadow: inset 0 0 40px rgba(244,63,94,0.03); }
+    .gc-rose:hover { box-shadow: 0 0 0 1px rgba(244,63,94,0.2), 0 8px 32px rgba(244,63,94,0.1); }
+
+    /* ─── ROW 1: SCORE + KPIS ─── */
+    .r1 { display: grid; grid-template-columns: 230px repeat(4,1fr); gap: 12px; margin-bottom: 12px; }
+
+    .score-card { padding: 26px 22px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .score-ring { position: relative; width: 100px; height: 100px; }
+    .score-num {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 300; color: var(--amber);
+      font-family: var(--mono);
+    }
+    .score-lbl { font-size: 9px; font-family: var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--txt3); text-align: center; }
+    .score-up { font-size: 12.5px; font-weight: 600; color: var(--emerald); text-align: center; }
+    .score-hint { font-size: 10.5px; color: var(--txt3); text-align: center; font-family: var(--mono); }
+
+    .kpi-card { padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 160px; cursor: default; }
+    .kc-src { font-family: var(--mono); font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--txt3); margin-bottom: 8px; }
+    .kc-val { font-size: 36px; font-weight: 300; letter-spacing: -1.5px; line-height: 1; }
+    .kc-lbl { font-size: 12px; color: var(--txt2); margin-top: 5px; }
+    .kc-delta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 600; font-family: var(--mono);
+      padding: 3px 10px; border-radius: 6px; margin-top: 10px;
+    }
+    .kd-em { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16,185,129,0.15); }
+    .kd-cy { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(0,229,255,0.15); }
+
+    /* neon val colors */
+    .val-cyan   { color: var(--cyan); }
+    .val-violet { color: var(--violet); }
+    .val-em     { color: var(--emerald); }
+    .val-rose   { color: #fff; }
+
+    /* ─── ROW 2 ─── */
+    .r2 { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 12px; margin-bottom: 12px; }
+
+    /* charts */
+    .chart-card { padding: 24px; }
+    .cc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .cc-title { font-size: 14px; font-weight: 600; }
+    .cc-sub { font-family: var(--mono); font-size: 9px; color: var(--txt3); letter-spacing: 1px; }
+
+    .bar-wrap { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+    .bc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bf {
+      width: 100%; border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--cyan) 0%, rgba(0,229,255,0.2) 100%);
+      transition: opacity .2s; cursor: pointer;
+    }
+    .bf:hover { opacity: .75; }
+    .bm { font-family: var(--mono); font-size: 8.5px; color: var(--txt3); }
+
+    .tbar-wrap { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+    .tc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .tf { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--violet) 0%, rgba(168,85,247,0.2) 100%); }
+    .tm { font-family: var(--mono); font-size: 8.5px; color: var(--txt3); }
+    .chart-note { font-size: 11.5px; color: var(--emerald); font-weight: 600; margin-top: 10px; font-family: var(--mono); }
+
+    /* dept */
+    .dept-card { padding: 20px; }
+    .dept-title { font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+    .di {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: all .15s;
+    }
+    .di:last-child { border-bottom: none; }
+    .di:hover { padding-left: 4px; }
+    .di-l { display: flex; align-items: center; gap: 8px; }
+    .di-ico { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .di-name { font-size: 12.5px; font-weight: 500; }
+    .di-sub { font-size: 9.5px; color: var(--txt3); font-family: var(--mono); margin-top: 1px; }
+    .di-r { text-align: right; }
+    .di-val { font-size: 13px; font-weight: 600; font-family: var(--mono); }
+    .di-up { font-size: 9.5px; color: var(--emerald); font-family: var(--mono); margin-top: 1px; }
+
+    /* ─── ROW 3: AI ─── */
+    .r3 { display: grid; grid-template-columns: 1fr 320px; gap: 12px; margin-bottom: 12px; }
+
+    .ai-card { padding: 24px; }
+    .ai-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+    .ai-title { font-size: 16px; font-weight: 700; }
+    .ai-src { font-family: var(--mono); font-size: 10px; color: var(--txt3); margin-top: 3px; }
+    .alert-pill {
+      background: var(--rose-dim); border: 1px solid rgba(244,63,94,0.2);
+      color: var(--rose); font-family: var(--mono); font-size: 9px; font-weight: 700;
+      padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; text-transform: uppercase;
+      animation: alertPulse 2s ease infinite;
+    }
+    @keyframes alertPulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+
+    .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .bi-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .bi-top { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+    .bi-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .bi-n { font-family: var(--mono); font-size: 9px; color: var(--txt3); }
+    .bi-text { font-size: 12.5px; line-height: 1.6; color: var(--txt2); }
+    .bi-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .bi-time { font-family: var(--mono); font-size: 9px; color: var(--txt3); }
+    .bi-tag { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 5px; text-transform: uppercase; }
+    .bt-g  { background: var(--emerald-dim); color: var(--emerald); }
+    .bt-r  { background: var(--rose-dim); color: var(--rose); }
+    .bt-cy { background: var(--cyan-dim); color: var(--cyan); }
+    .bt-v  { background: var(--violet-dim); color: var(--violet); }
+
+    /* right panel */
+    .rp { display: flex; flex-direction: column; gap: 12px; }
+
+    .int-card { padding: 20px; }
+    .int-title { font-size: 12px; font-weight: 600; color: var(--txt2); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--mono); font-size: 9px; }
+    .int-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      font-size: 12.5px; color: var(--txt2);
+    }
+    .int-item:last-child { border-bottom: none; }
+    .int-badge { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 5px; }
+    .ib-on   { background: var(--emerald-dim); color: var(--emerald); }
+    .ib-sync { background: var(--cyan-dim); color: var(--cyan); }
+    .ib-rdy  { background: var(--amber-dim); color: var(--amber); }
+
+    .wa-card {
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.07) 0%, rgba(168,85,247,0.07) 100%) !important;
+      border-color: rgba(0,229,255,0.15) !important;
+      position: relative; overflow: hidden;
+    }
+    .wa-glow {
+      position: absolute; width: 120px; height: 120px; border-radius: 50%;
+      background: var(--cyan); filter: blur(60px); opacity: 0.12;
+      top: -30px; right: -30px; pointer-events: none;
+    }
+    .wa-title { font-size: 14px; font-weight: 700; color: var(--txt); }
+    .wa-sub { font-size: 11px; color: var(--txt3); margin-top: 4px; font-family: var(--mono); }
+    .wa-btn {
+      display: block; width: 100%; margin-top: 14px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      color: #fff; border: none; font-family: var(--font);
+      font-size: 12.5px; font-weight: 700;
+      padding: 10px; border-radius: 8px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,229,255,0.2);
+      transition: opacity .15s, transform .15s;
+    }
+    .wa-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ─── ROW 4: NOTIF ─── */
+    .r4 { margin-bottom: 12px; }
+    .notif-card {
+      padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .notif-items { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; flex: 1; }
+    .ni {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--txt2);
+    }
+    .ni-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .resolve-btn {
+      background: var(--surface2); border: 1px solid var(--border2);
+      color: var(--cyan); font-family: var(--font); font-size: 12px; font-weight: 600;
+      padding: 7px 16px; border-radius: 8px; cursor: pointer;
+      transition: all .15s; white-space: nowrap;
+    }
+    .resolve-btn:hover { background: var(--cyan-dim); border-color: rgba(0,229,255,0.3); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 10px; color: var(--txt3);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+    .r1 > * { animation: up .4s ease both; }
+    .r1 > *:nth-child(1){animation-delay:.04s}
+    .r1 > *:nth-child(2){animation-delay:.08s}
+    .r1 > *:nth-child(3){animation-delay:.12s}
+    .r1 > *:nth-child(4){animation-delay:.16s}
+    .r1 > *:nth-child(5){animation-delay:.20s}
+    .r2 > * { animation: up .4s ease .22s both; }
+    .r3 > * { animation: up .4s ease .30s both; }
+    .r4      { animation: up .4s ease .36s both; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1200px) {
+      .r1 { grid-template-columns: 1fr 1fr; }
+      .score-card { grid-column: span 2; flex-direction: row; justify-content: flex-start; }
+      .r2 { grid-template-columns: 1fr 1fr; }
+      .dept-card { grid-column: span 2; }
+      .r3 { grid-template-columns: 1fr; }
+      .rp { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .page { padding: 20px 20px 48px; }
+      .nav { padding: 0 20px; }
+      .nav-tabs { display: none; }
+      .r2 { grid-template-columns: 1fr; }
+      .dept-card { grid-column: span 1; }
+      .brief-grid { grid-template-columns: 1fr; }
+      .rp { grid-template-columns: 1fr; }
+      .notif-items { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .ph-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AURORA -->
+<div class="aurora">
+  <div class="aurora-blob ab1"></div>
+  <div class="aurora-blob ab2"></div>
+  <div class="aurora-blob ab3"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">W</div>
+    <div class="nav-name">WATCHTOWER</div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nt active">Dashboard</div>
+    <div class="nt">Revenue</div>
+    <div class="nt">Customers</div>
+    <div class="nt">AI Briefings</div>
+    <div class="nt">Integrations</div>
+    <div class="nt">Settings</div>
+  </div>
+  <div class="nav-right">
+    <div class="live-chip"><div class="lp"></div> Live sync</div>
+    <div class="score-badge">⭐ SCORE 78</div>
+    <div class="av">FP</div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HEAD -->
+  <div class="page-head">
+    <div>
+      <div class="ph-title">Founder's WatchTower</div>
+      <div class="ph-sub">real-time intelligence · live AI insights</div>
+    </div>
+    <div class="ph-right">
+      <div class="ph-date">Monday, 04 May 2026</div>
+    </div>
+  </div>
+
+  <!-- R1: SCORE + KPIS -->
+  <div class="r1">
+    <div class="gc score-card">
+      <div class="score-ring">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="9"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="9"
+            stroke-dasharray="326.7" stroke-dashoffset="71"
+            stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#F43F5E"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-num">78</div>
+      </div>
+      <div>
+        <div class="score-lbl">Founder Score™</div>
+        <div class="score-up">▲ +4 pts this week</div>
+        <div class="score-hint">all systems stable</div>
+      </div>
+    </div>
+
+    <div class="gc gc-cyan kpi-card">
+      <div class="kc-src">Zoho / Odoo</div>
+      <div class="kc-val val-cyan">₹48.2L</div>
+      <div class="kc-lbl">Monthly Revenue</div>
+      <div class="kc-delta kd-em">▲ +12% MoM</div>
+    </div>
+    <div class="gc gc-violet kpi-card">
+      <div class="kc-src">CRM</div>
+      <div class="kc-val val-violet">1,284</div>
+      <div class="kc-lbl">Active Customers</div>
+      <div class="kc-delta kd-em">▲ +43 this month</div>
+    </div>
+    <div class="gc gc-emerald kpi-card">
+      <div class="kc-src">Internal AI</div>
+      <div class="kc-val val-em">237</div>
+      <div class="kc-lbl">AI Queries Today</div>
+      <div class="kc-delta kd-em">▲ +18% vs avg</div>
+    </div>
+    <div class="gc kpi-card">
+      <div class="kc-src">System</div>
+      <div class="kc-val" style="color:#fff;">99.94%</div>
+      <div class="kc-lbl">Uptime SLA</div>
+      <div class="kc-delta kd-cy">✅ On track</div>
+    </div>
+  </div>
+
+  <!-- R2: CHARTS + DEPT -->
+  <div class="r2">
+    <div class="gc gc-cyan chart-card">
+      <div class="cc-head">
+        <div class="cc-title">Revenue Trend</div>
+        <div class="cc-sub">LAST 6 MONTHS</div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bc"><div class="bf" style="height:45%"></div><div class="bm">Jan</div></div>
+        <div class="bc"><div class="bf" style="height:62%"></div><div class="bm">Feb</div></div>
+        <div class="bc"><div class="bf" style="height:58%"></div><div class="bm">Mar</div></div>
+        <div class="bc"><div class="bf" style="height:80%"></div><div class="bm">Apr</div></div>
+        <div class="bc"><div class="bf" style="height:73%"></div><div class="bm">May</div></div>
+        <div class="bc"><div class="bf" style="height:68%"></div><div class="bm">Jun</div></div>
+      </div>
+    </div>
+
+    <div class="gc gc-violet chart-card">
+      <div class="cc-head">
+        <div class="cc-title">Customer Growth</div>
+        <div class="cc-sub">YoY</div>
+      </div>
+      <div class="tbar-wrap">
+        <div class="tc"><div class="tf" style="height:55%"></div><div class="tm">Jan</div></div>
+        <div class="tc"><div class="tf" style="height:65%"></div><div class="tm">Feb</div></div>
+        <div class="tc"><div class="tf" style="height:72%"></div><div class="tm">Mar</div></div>
+        <div class="tc"><div class="tf" style="height:68%"></div><div class="tm">Apr</div></div>
+        <div class="tc"><div class="tf" style="height:85%"></div><div class="tm">May</div></div>
+        <div class="tc"><div class="tf" style="height:100%"></div><div class="tm">Jun</div></div>
+      </div>
+      <div class="chart-note">▲ +16.2% active customers YoY</div>
+    </div>
+
+    <div class="gc dept-card">
+      <div class="dept-title">Department Health</div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(0,229,255,0.1)">💰</div><div><div class="di-name">Finance</div><div class="di-sub">runway 14mo</div></div></div>
+        <div class="di-r"><div class="di-val">₹48.2L</div><div class="di-up">▲+8%</div></div>
+      </div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(168,85,247,0.1)">🤝</div><div><div class="di-name">Sales/CRM</div><div class="di-sub">34 at risk</div></div></div>
+        <div class="di-r"><div class="di-val">₹1.28Cr</div><div class="di-up">▲+23%</div></div>
+      </div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(16,185,129,0.1)">💻</div><div><div class="di-name">IT / Dev</div><div class="di-sub">bugs: 12</div></div></div>
+        <div class="di-r"><div class="di-val">42pts</div><div class="di-up">▲+4pts</div></div>
+      </div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(244,63,94,0.1)">👥</div><div><div class="di-name">HR/People</div><div class="di-sub">attend. 96%</div></div></div>
+        <div class="di-r"><div class="di-val">187</div><div class="di-up">▲+6</div></div>
+      </div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(245,158,11,0.1)">⚙️</div><div><div class="di-name">Operations</div><div class="di-sub">sla 99%</div></div></div>
+        <div class="di-r"><div class="di-val">4.7★</div><div class="di-up">csat</div></div>
+      </div>
+      <div class="di">
+        <div class="di-l"><div class="di-ico" style="background:rgba(0,229,255,0.06)">📣</div><div><div class="di-name">Marketing</div><div class="di-sub">roi 3.2x</div></div></div>
+        <div class="di-r"><div class="di-val">214K</div><div class="di-up">▲+15%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R3: AI + RIGHT -->
+  <div class="r3">
+    <div class="gc ai-card">
+      <div class="ai-head">
+        <div>
+          <div class="ai-title">🤖 AI Morning Briefing</div>
+          <div class="ai-src">sources: Zoho · Jira · Odoo</div>
+        </div>
+        <div class="alert-pill">● Live Alert</div>
+      </div>
+      <div class="brief-grid">
+        <div class="bi-card">
+          <div class="bi-top"><div class="bi-dot" style="background:var(--emerald)"></div><div class="bi-n">01</div></div>
+          <div class="bi-text">📈 Revenue up 34% vs last week — strong growth in enterprise segment.</div>
+          <div class="bi-foot"><div class="bi-time">2 min ago</div><div class="bi-tag bt-g">Update</div></div>
+        </div>
+        <div class="bi-card">
+          <div class="bi-top"><div class="bi-dot" style="background:var(--rose)"></div><div class="bi-n">02</div></div>
+          <div class="bi-text">⚠️ <strong style="color:var(--txt)">Anomaly:</strong> Cash runway –8% due to two overdue invoices. Action needed.</div>
+          <div class="bi-foot"><div class="bi-time">Just now</div><div class="bi-tag bt-r">Critical</div></div>
+        </div>
+        <div class="bi-card">
+          <div class="bi-top"><div class="bi-dot" style="background:var(--cyan)"></div><div class="bi-n">03</div></div>
+          <div class="bi-text">📊 Zoho CRM: 12 new qualified leads, conversion at 22% — above target.</div>
+          <div class="bi-foot"><div class="bi-time">1 hour ago</div><div class="bi-tag bt-cy">CRM</div></div>
+        </div>
+        <div class="bi-card">
+          <div class="bi-top"><div class="bi-dot" style="background:var(--violet)"></div><div class="bi-n">04</div></div>
+          <div class="bi-text">🎯 "Show me at-risk deals" → 6 deals aging &gt;30 days. Follow-up suggested.</div>
+          <div class="bi-foot"><div class="bi-time">WhatsApp Copilot</div><div class="bi-tag bt-v">AI</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rp">
+      <div class="gc int-card">
+        <div class="int-title">Integrations</div>
+        <div class="int-item"><span>✅ Zoho CRM</span><div class="int-badge ib-on">Connected</div></div>
+        <div class="int-item"><span>🔄 Jira</span><div class="int-badge ib-sync">Synced</div></div>
+        <div class="int-item"><span>📦 Odoo ERP</span><div class="int-badge ib-on">Active</div></div>
+        <div class="int-item"><span>🐙 GitHub</span><div class="int-badge ib-sync">Synced</div></div>
+        <div class="int-item"><span>💬 WhatsApp</span><div class="int-badge ib-rdy">Ready</div></div>
+      </div>
+      <div class="gc wa-card">
+        <div class="wa-glow"></div>
+        <div class="wa-title">📱 WhatsApp Integration</div>
+        <div class="wa-sub">Daily briefing at 9:00 AM · QR active</div>
+        <button class="wa-btn">Preview briefing →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- R4: NOTIF -->
+  <div class="r4">
+    <div class="gc notif-card">
+      <div class="notif-items">
+        <div class="ni"><div class="ni-dot" style="background:var(--rose)"></div>Cash runway alert — 2 overdue invoices</div>
+        <div class="ni"><div class="ni-dot" style="background:var(--amber)"></div>34 CRM deals at risk — follow up needed</div>
+        <div class="ni"><div class="ni-dot" style="background:var(--cyan)"></div>WhatsApp integration setup pending</div>
+      </div>
+      <button class="resolve-btn">Mark all resolved</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WatchTower v1.0 · RTL & Arabic ready · PWA compliant</span>
+    <span>Last updated 2 mins ago</span>
+  </div>
+
+</div>
+</body>
+</html>
